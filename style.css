@@ -1,0 +1,310 @@
+:root {
+    --bg-color: #0d0d0d;
+    --primary: #8b0000;
+    --primary-shadow: #4a0000;
+    --secondary: #222222;
+    --secondary-shadow: #111111;
+    --accent: #ff0000;
+    --accent-shadow: #8b0000;
+    --text-main: #e0e0e0;
+    --card-bg: rgba(10, 10, 10, 0.85);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nanum Myeongjo', serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background-image: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+}
+
+#blood-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ff0000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+.flash-anim {
+    animation: flashBlood 0.3s ease-out;
+}
+
+@keyframes flashBlood {
+    0% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2), inset 0 0 20px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    border: 2px solid #330000;
+}
+
+/* Typography */
+h1 {
+    font-family: 'Creepster', 'Nanum Myeongjo', serif;
+    font-size: 2.8rem;
+    color: var(--accent);
+    text-shadow: 2px 2px 5px #000, 0 0 10px var(--primary);
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #aeaeae;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.flicker {
+    animation: textFlicker 3s infinite;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    animation: fadeInDark 0.6s ease-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Buttons */
+.btn {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 12px 24px;
+    border: 1px solid #ff0000;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    position: relative;
+    top: 0;
+    margin: 10px;
+    background-color: var(--primary);
+    box-shadow: 0 4px 0 var(--primary-shadow), 0 0 10px rgba(255,0,0,0.3);
+}
+
+.btn:active {
+    top: 4px;
+    box-shadow: 0 0px 0 var(--primary-shadow);
+}
+
+.btn:hover {
+    background-color: #a00000;
+    border-color: #ff3333;
+    box-shadow: 0 4px 0 var(--primary-shadow), 0 0 15px rgba(255,0,0,0.6);
+}
+
+.btn-primary { background-color: var(--primary); }
+.btn-secondary {
+    background-color: var(--secondary);
+    border-color: #555;
+    box-shadow: 0 4px 0 var(--secondary-shadow);
+}
+.btn-secondary:hover {
+    background-color: #333;
+    box-shadow: 0 4px 0 var(--secondary-shadow), 0 0 10px #888;
+}
+
+.btn-large {
+    font-size: 1.3rem;
+    padding: 15px 30px;
+    width: 100%;
+}
+
+/* Grids */
+.grid-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.btn-number {
+    font-family: 'Creepster', cursive;
+    font-size: 2.5rem;
+    padding: 15px;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px; /* sharp edges */
+    background: #111;
+    border: 1px solid #440000;
+    box-shadow: 0 4px 0 #000;
+    color: #ff4444;
+}
+.btn-number:hover {
+    background: #220000;
+    color: #ff0000;
+    text-shadow: 0 0 10px red;
+}
+
+/* Learning Screen List */
+.learn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+.learn-list::-webkit-scrollbar { width: 8px; }
+.learn-list::-webkit-scrollbar-track { background: #111; }
+.learn-list::-webkit-scrollbar-thumb { background: #440000; }
+
+.learn-item {
+    font-family: 'Creepster', cursive;
+    font-size: 2rem;
+    padding: 15px;
+    background: #050505;
+    border: 1px solid #330000;
+    color: #aaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    animation: slideInGhostly 1s ease-out backwards;
+}
+.learn-item .ans {
+    color: var(--accent);
+    text-shadow: 0 0 5px red;
+}
+
+/* Quiz Screen */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #888;
+}
+
+.score-board { border-bottom: 2px solid #555; padding-bottom: 5px; }
+.combo-board { color: var(--accent); border-bottom: 2px solid var(--primary); padding-bottom: 5px; }
+
+.question-container {
+    background: #050505;
+    padding: 40px;
+    border: 1px solid #440000;
+    margin-bottom: 30px;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+    transition: transform 0.1s;
+}
+
+#question-text {
+    font-family: 'Creepster', cursive;
+    font-size: 4rem;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.option-btn {
+    font-family: 'Creepster', cursive;
+    font-size: 2.5rem;
+    padding: 20px;
+    background: #111;
+    color: #ccc;
+    border: 1px solid #333;
+}
+.option-btn:hover {
+    background: #330000;
+    color: #fff;
+    border-color: #ff0000;
+}
+
+/* Animations */
+@keyframes fadeInDark {
+    from { opacity: 0; filter: blur(3px); }
+    to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes slideInGhostly {
+    from { opacity: 0; transform: translateY(20px); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes textFlicker {
+    0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+        opacity: 0.99; text-shadow: 0 0 5px #ff0000;
+    }
+    20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+        opacity: 0.4; text-shadow: none;
+    }
+}
+
+@keyframes violentShake {
+    0%, 100% { transform: translateX(0) translateY(0) rotate(0); }
+    10% { transform: translateX(-15px) translateY(-5px) rotate(-3deg); }
+    20% { transform: translateX(15px) translateY(5px) rotate(3deg); }
+    30% { transform: translateX(-15px) translateY(5px) rotate(-3deg); }
+    40% { transform: translateX(15px) translateY(-5px) rotate(3deg); }
+    50% { transform: translateX(-10px) translateY(0px) rotate(-2deg); }
+    60% { transform: translateX(10px) translateY(0px) rotate(2deg); }
+    70% { transform: translateX(-5px) translateY(-2px) rotate(-1deg); }
+    80% { transform: translateX(5px) translateY(2px) rotate(1deg); }
+    90% { transform: translateX(-2px) translateY(0) rotate(0); }
+}
+.shake {
+    animation: violentShake 0.4s ease-in-out;
+}
+
+/* Background Animated Elements */
+.bg-shape {
+    position: absolute;
+    z-index: 1;
+    opacity: 0.15;
+    animation: floatGhost 15s infinite linear;
+    filter: drop-shadow(0 0 5px #000);
+}
+
+@keyframes floatGhost {
+    0% { transform: translateY(110vh) scale(1) rotate(0deg); opacity: 0;}
+    10% { opacity: 0.2; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) scale(1.5) rotate(20deg); opacity: 0; }
+}
